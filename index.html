@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Floral B&L - Catalogue</title>
+<style>
+* {box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif;}
+body {
+  background: linear-gradient(135deg,#f9f9f9 0%,#f3f7f5 100%);
+  color:#333;
+  background-image: url('https://ma-credence-deco.com/8386-pp_product/fond-de-hotte-marbre-blanc-2.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow-x:hidden;
+}
+header {
+  display:flex;align-items:center;padding:15px 20px;
+  background:#fff;border-bottom:1px solid #ddd;
+  position:sticky;top:0;z-index:1000;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+header img {height:55px;margin-right:15px;}
+header h1 {color:#2c7a50;font-size:26px;font-weight:600;}
+nav {margin-left:auto;}
+nav a {
+  text-decoration:none;margin:0 10px;
+  color:#2c7a50;font-weight:bold;cursor:pointer;
+  transition:color 0.3s;
+}
+nav a.active {color:#1abc9c;}
+nav a:hover {color:#1abc9c;}
+
+.container {max-width:1200px;margin:20px auto;padding:0 20px;}
+
+/* ACCUEIL décoré */
+#accueil {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  min-height:70vh;
+  background:rgba(255,255,255,0.9);
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  text-align:center;
+  padding:40px;
+  animation: fadeIn 1.5s ease;
+  position:relative;
+  z-index:1;
+}
+#accueil h2 {color:#2c7a50;font-size:30px;margin-bottom:10px;}
+#accueil p {font-size:18px;color:#555;margin-bottom:30px;max-width:700px;}
+#accueil .btn-group {
+  display:flex;gap:20px;flex-wrap:wrap;justify-content:center;
+}
+#accueil .btn {
+  background:#2c7a50;color:#fff;padding:15px 25px;
+  border-radius:10px;border:none;font-size:18px;
+  cursor:pointer;transition:all 0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+#accueil .btn:hover {background:#1abc9c;transform:translateY(-3px);}
+#accueil .quote {
+  margin-top:40px;
+  font-style:italic;
+  color:#888;
+  font-size:16px;
+  border-top:1px solid #ddd;
+  padding-top:15px;
+}
+
+@keyframes fadeIn {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Catalogue + Panier */
+.catalog {display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+.card {
+  background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {transform: translateY(-3px); box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.card img {width:100%; height:150px; object-fit:cover; background:#eee;}
+.card .content {padding:12px;}
+.card h3 {font-size:16px; margin-bottom:5px; text-align:center;color:#2c7a50;}
+.card p {color:#555; margin-bottom:8px; text-align:center; font-size:14px;}
+.card button {background:#2c7a50; color:#fff; border:none; padding:6px 10px; border-radius:5px; cursor:pointer; display:block; margin:0 auto; font-size:14px;}
+.card button:hover {background:#1abc9c;}
+
+/* Panier */
+#panier {
+  display:none;
+  width:90%; max-width:900px; margin:30px auto;
+  background:#fff;padding:30px;border-radius:15px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  animation: fadeIn 1s ease;
+}
+#panier h2 {text-align:center;color:#2c7a50;font-size:28px;margin-bottom:20px;}
+#cart-items-full {display:flex; flex-direction:column; gap:15px;}
+#cart-total,#cart-tax,#cart-acompte {text-align:center;margin-top:10px;font-size:18px;}
+#panier input,#panier textarea {width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:16px;margin-top:10px;}
+#panier button.send {width:100%;padding:12px;font-size:18px;border:none;border-radius:8px;background:#1abc9c;color:#fff;margin-top:15px;cursor:pointer;}
+#panier button.send:hover {background:#27ae60;}
+
+.cart-inline {display:flex;flex-direction:column;gap:10px;margin-top:15px;}
+.cart-inline li {
+  display:flex;justify-content:space-between;align-items:center;font-size:16px;
+  padding:10px;border:1px solid #eee;border-radius:12px;background:#fafafa;
+}
+.qty-controls {
+  display:flex; gap:6px; align-items:center;
+}
+.qty-controls button {
+  width:32px; height:32px; border:none; border-radius:6px; font-weight:bold; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: transform 0.2s;
+}
+.qty-controls .btn-plus {background-color: #27ae60;color:#fff;}
+.qty-controls .btn-minus {background-color: #e74c3c;color:#fff;}
+.qty-controls .btn-plus:hover {background-color: #2ecc71;}
+.qty-controls .btn-minus:hover {background-color: #c0392b;}
+
+@media(max-width:900px){
+  #accueil h2{font-size:24px;}
+  #accueil p{font-size:16px;}
+  #accueil .btn{font-size:16px;padding:12px 18px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+     <img src="https://scontent-cdg4-1.xx.fbcdn.net/v/t39.30808-1/470196123_1203192054813627_5732335672933400535_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=104&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=3M9KleHf6YUQ7kNvwGuQwK7&_nc_oc=Adk524DtTp3HQgAAQiqdOEibzmx2VyDX9YwuyB6NxFCgK26psPns58hpdBGbS-zNGCX_M5pmnxAy-3fXf8DYbMXf&_nc_zt=24&_nc_ht=scontent-cdg4-1.xx&_nc_gid=pirxJyg549Sb5nlwodHZUg&oh=00_AfjBNfl9oqCm0rJPfTz1GM0hw7sapAL5miEH_8RzcBu59A&oe=69157EDA" 
+     alt="Atelier Floral B&L" 
+     style="width:60px; height:60px; border-radius:50%; object-fit:cover; border: 2px solid #2c7a50;">
+
+
+  <h1>Atelier Floral B&L</h1>
+  <nav>
+    <a id="nav-accueil" class="active">Accueil</a>
+    <a id="nav-deco">Décoration</a>
+    <a id="nav-fleurs">Fleurs</a>
+    <a id="nav-panier">Panier</a>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- ACCUEIL décoré -->
+  <div id="accueil">
+    <h2>Bienvenue chez Atelier Floral B&L 🌸</h2>
+    <p>Découvrez notre collection élégante d’articles de décoration et de compositions florales pour vos événements.  
+    Laissez-vous inspirer et créez une ambiance unique et raffinée.</p>
+    <div class="btn-group">
+      <button class="btn" onclick="showSection('deco')">🎀 Décoration</button>
+      <button class="btn" onclick="showSection('fleurs')">💐 Fleurs</button>
+      <button class="btn" onclick="showSection('panier')">🛒 Voir mon panier</button>
+    </div>
+  </div>
+
+  <!-- Décoration -->
+<div class="catalog" id="deco" style="display:none;">
+  <div class="card">
+    <div class="content"><h3>Arche en bouleau rectangulaire</h3><p>Prix: 35€</p><button onclick="addToCart('Arche en bouleau rectangulaire',35)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Arche Porte</h3><p>Prix: 75€</p><button onclick="addToCart('Arche Porte',75)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Arche hexagonal simple</h3><p>Prix: 50€</p><button onclick="addToCart('Arche hexagonal simple',50)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Arche hexagonal double</h3><p>Prix: 150€</p><button onclick="addToCart('Arche hexagonal double',150)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Arche rond</h3><p>Prix: 36€</p><button onclick="addToCart('Arche rond',36)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Arche de table</h3><p>Prix: 15€</p><button onclick="addToCart('Arche de table',15)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Arche rond mini pour wedding cake</h3><p>Prix: 10€</p><button onclick="addToCart('Arche rond mini pour wedding cake',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Arche hexa mini pour wedding cake</h3><p>Prix: 10€</p><button onclick="addToCart('Arche hexa mini pour wedding cake',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Ardoise sur trépied métal gris</h3><p>Prix: 8€</p><button onclick="addToCart('Ardoise sur trépied métal gris',8)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Ardoise sur trépied métal vert</h3><p>Prix: 8€</p><button onclick="addToCart('Ardoise sur trépied métal vert',8)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Armature métal doré pour panneau de bienvenue</h3><p>Prix: 15€</p><button onclick="addToCart('Armature métal doré pour panneau de bienvenue',15)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Armature Métal doré pour table</h3><p>Prix: 6€</p><button onclick="addToCart('Armature Métal doré pour table',6)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Armature Métal noir pour table</h3><p>Prix: 5€</p><button onclick="addToCart('Armature Métal noir pour table',5)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Broc grande taille</h3><p>Prix: 8€</p><button onclick="addToCart('Broc grande taille',8)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Broc moyenne taille de table</h3><p>Prix: 2.5€</p><button onclick="addToCart('Broc moyenne taille de table',2.5)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Broc petit taille mini</h3><p>Prix: 1€</p><button onclick="addToCart('Broc petit taille mini',1)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Cadre trio</h3><p>Prix: 10€</p><button onclick="addToCart('Cadre trio',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Candy bar avec 7 bonbonnières</h3><p>Prix: 70€</p><button onclick="addToCart('Candy bar avec 7 bonbonnières',70)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Chandelier noir</h3><p>Prix: 5€</p><button onclick="addToCart('Chandelier noir',5)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Cabine téléphonique</h3><p>Prix: 100€</p><button onclick="addToCart('Cabine téléphonique',100)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Téléphone audio</h3><p>Prix: 50€</p><button onclick="addToCart('Téléphone audio',50)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Chevalet bois</h3><p>Prix: 10€</p><button onclick="addToCart('Chevalet bois',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Chevalet fer forger</h3><p>Prix: 10€</p><button onclick="addToCart('Chevalet fer forger',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Fauteuil Emmanuelle duo</h3><p>Prix: 100€</p><button onclick="addToCart('Fauteuil Emmanuelle duo',100)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Fût XXL</h3><p>Prix: 30€</p><button onclick="addToCart('Fût XXL',30)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Fût moyen</h3><p>Prix: 15€</p><button onclick="addToCart('Fût moyen',15)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Lanterne duo</h3><p>Prix: 15€</p><button onclick="addToCart('Lanterne duo',15)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Lanterne sur pied</h3><p>Prix: 8€</p><button onclick="addToCart('Lanterne sur pied',8)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Lutrin</h3><p>Prix: 10€</p><button onclick="addToCart('Lutrin',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Mange debout</h3><p>Prix: 10€</p><button onclick="addToCart('Mange debout',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Housse blanche pour Mange debout</h3><p>Prix: 3€</p><button onclick="addToCart('Housse blanche pour Mange debout',3)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Housse noire pour Mange debout</h3><p>Prix: 3€</p><button onclick="addToCart('Housse noire pour Mange debout',3)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Miroir XL Plan de table</h3><p>Prix: 50€</p><button onclick="addToCart('Miroir XL Plan de table',50)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Miroir Panneau de Bienvenue</h3><p>Prix: 38€</p><button onclick="addToCart('Miroir Panneau de Bienvenue',38)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Vélo</h3><p>Prix: 12€</p><button onclick="addToCart('Vélo',12)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Voiture ventouse caution</h3><p>Prix: 20€</p><button onclick="addToCart('Voiture ventouse caution',20)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Règle de la piste de dance XXL</h3><p>Prix: 15€</p><button onclick="addToCart('Règle de la piste de dance XXL',15)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Règle de la piste de dance S</h3><p>Prix: 5€</p><button onclick="addToCart('Règle de la piste de dance S',5)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Range couvert</h3><p>Prix: 0.5€</p><button onclick="addToCart('Range couvert',0.5)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Mappemonde grande taille</h3><p>Prix: 6€</p><button onclick="addToCart('Mappemonde grande taille',6)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Mappemonde mini</h3><p>Prix: 2€</p><button onclick="addToCart('Mappemonde mini',2)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Chemin de table</h3><p>Prix: 2€</p><button onclick="addToCart('Chemin de table',2)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Boite aux lettres en zinc</h3><p>Prix: 10€</p><button onclick="addToCart('Boite aux lettres en zinc',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Boite aux lettres en bois</h3><p>Prix: 10€</p><button onclick="addToCart('Boite aux lettres en bois',10)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Serviette terracota</h3><p>Prix: 1€</p><button onclick="addToCart('Serviette terracota',1)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Vase mange debout</h3><p>Prix: 0.6€</p><button onclick="addToCart('Vase mange debout',0.6)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Vase tube XXL</h3><p>Prix: 4€</p><button onclick="addToCart('Vase tube XXL',4)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Vase tube S</h3><p>Prix: 1€</p><button onclick="addToCart('Vase tube S',1)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Vase tube M</h3><p>Prix: 1€</p><button onclick="addToCart('Vase tube M',1)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Vase tube XL</h3><p>Prix: 1€</p><button onclick="addToCart('Vase tube XL',1)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Vase martini</h3><p>Prix: 5€</p><button onclick="addToCart('Vase martini',5)">Ajouter</button></div>
+  </div>
+  <div class="card">
+    <div class="content"><h3>Vase boule</h3><p>Prix: 2€</p><button onclick="addToCart('Vase boule',2)">Ajouter</button></div>
+  </div>
+
+  <ul class="cart-inline" id="cart-deco"></ul>
+</div>
+
+  <!-- Fleurs -->
+  <div class="catalog" id="fleurs" style="display:none;">
+    <div class="card"><div class="content"><h3>a venir</h3></div></div>
+    <ul class="cart-inline" id="cart-fleurs"></ul>
+  </div>
+
+  <!-- Panier -->
+  <div id="panier">
+    <h2>Panier</h2>
+    <ul id="cart-items-full"></ul>
+    <div id="cart-total">Total HT: 0€</div>
+    <div id="cart-tax">TVA (10%): 0€</div>
+    <div id="cart-acompte">Acompte (30%): 0€</div>
+    <input type="text" id="name" placeholder="Votre nom">
+    <input type="tel" id="phone" placeholder="Votre numéro de téléphone">
+    <input type="email" id="email" placeholder="Votre e-mail">
+    <h2>Jour souhaité pour la commande</h2>
+    <input type="date" id="day" placeholder="Jour souhaité pour la commande">
+    <textarea id="message" placeholder="Message supplémentaire"></textarea>
+    <button class="send" onclick="downloadPDF()">Télécharger ma commande (PDF)</button>
+  </div>
+
+</div>
+
+<!-- Canvas pour pétales (derrière le contenu) -->
+<canvas id="petals-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+let cart = [];
+
+// Navigation
+function showSection(section){
+  document.getElementById('accueil').style.display = 'none';
+  document.getElementById('deco').style.display = 'none';
+  document.getElementById('fleurs').style.display = 'none';
+  document.getElementById('panier').style.display = 'none';
+  if(section=='accueil'){ document.getElementById('accueil').style.display='flex'; } 
+  else if(section=='deco'){ document.getElementById('deco').style.display='grid'; } 
+  else if(section=='fleurs'){ document.getElementById('fleurs').style.display='grid'; }
+  else if(section=='panier'){ document.getElementById('panier').style.display='block'; }
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('nav-'+section).classList.add('active');
+  renderCart();
+}
+
+document.getElementById('nav-accueil').addEventListener('click',()=>showSection('accueil'));
+document.getElementById('nav-deco').addEventListener('click',()=>showSection('deco'));
+document.getElementById('nav-fleurs').addEventListener('click',()=>showSection('fleurs'));
+document.getElementById('nav-panier').addEventListener('click',()=>showSection('panier'));
+
+// Panier
+function addToCart(name,price){const existing = cart.find(p=>p.name===name); if(existing){ existing.qty++; } else { cart.push({name,price,qty:1}); } renderCart();}
+function changeQty(name, delta){ const product = cart.find(p=>p.name===name); if(product){ product.qty += delta; if(product.qty<1) cart = cart.filter(p=>p.name!==name); } renderCart(); }
+
+function renderCart(){
+  ['deco','fleurs'].forEach(section=>{
+    const list = document.getElementById('cart-'+section);
+    if(list){ list.innerHTML=''; cart.forEach(item=>{
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="name">${item.name}</span>
+        <span class="qty-controls">
+          <button class="btn-minus" onclick="changeQty('${item.name}',-1)">-</button>
+          ${item.qty}
+          <button class="btn-plus" onclick="changeQty('${item.name}',1)">+</button>
+        </span>`;
+      list.appendChild(li);
+    }); }
+  });
+
+  const fullList = document.getElementById('cart-items-full');
+  fullList.innerHTML='';
+  let totalHT=0;
+  cart.forEach(item=>{ totalHT += item.price*item.qty;
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="name">${item.name}</span>
+      <span class="qty-controls">
+        <button class="btn-minus" onclick="changeQty('${item.name}',-1)">-</button>
+        ${item.qty}
+        <button class="btn-plus" onclick="changeQty('${item.name}',1)">+</button>
+      </span>`;
+    fullList.appendChild(li);
+  });
+  let tva = totalHT*0.10; let acompte = (totalHT+tva)*0.30;
+  document.getElementById('cart-total').textContent = 'Total HT: '+totalHT.toFixed(2)+'€';
+  document.getElementById('cart-tax').textContent = 'TVA (10%): '+tva.toFixed(2)+'€';
+  document.getElementById('cart-acompte').textContent = 'Acompte (30%): '+acompte.toFixed(2)+'€';
+}
+
+// Télécharger PDF
+function downloadPDF(){
+  if(cart.length===0){ alert("Panier vide!"); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  let y = 20;
+  doc.setFontSize(18); 
+  doc.text("Atelier Floral B&L - Commande", 105, y, {align:"center"});
+  y+=10; 
+  doc.setLineWidth(0.5); 
+  doc.line(20,y,190,y); 
+  y+=10;
+
+  const name = document.getElementById('name').value || "Non renseigné";
+  const email = document.getElementById('email').value || "Non renseigné";
+  const phone = document.getElementById('phone').value || "Non renseigné";
+  const day = document.getElementById('day').value || "Non renseigné";
+  const message = document.getElementById('message').value || "";
+
+  const dateNow = new Date();
+  const dateStr = dateNow.toLocaleDateString()+" "+dateNow.toLocaleTimeString();
+
+  doc.setFontSize(12);
+  doc.text(`Nom: ${name}`, 20, y); y+=7;
+  doc.text(`Email: ${email}`, 20, y); y+=7;
+  doc.text(`Téléphone: ${phone}`, 20, y); y+=7;
+  doc.text(`Jour souhaité pour la commande: ${day}`, 20, y); y+=10;
+  doc.text(`Date de la commande: ${dateStr}`, 20, y); y+=10;
+
+  if(message) { 
+    doc.text("Message supplémentaire:", 20, y); 
+    y+=6;
+    const splitMessage = doc.splitTextToSize(message, 160); // largeur max 160
+    doc.text(splitMessage, 25, y);
+    y += splitMessage.length * 6; // avance y en fonction du nombre de lignes
+  }
+
+  y+=5; doc.setLineWidth(0.5); doc.line(20,y,190,y); y+=10;
+
+  doc.setFontSize(14); doc.text("Articles commandés:", 20, y); y+=7;
+
+  let totalHT=0;
+  cart.forEach(item=>{
+    totalHT += item.price*item.qty;
+    doc.setFontSize(12);
+    doc.text(`- ${item.name} x${item.qty} : ${item.price}€`, 25, y); y+=6;
+  });
+
+  let tva = totalHT*0.10;
+  let totalTTC = totalHT+tva;
+  let acompte = totalTTC*0.30;
+
+  y+=5; doc.setLineWidth(0.5); doc.line(20,y,190,y); y+=10;
+  doc.setFontSize(12);
+  doc.text(`Total HT: ${totalHT.toFixed(2)}€`, 20, y); y+=6;
+  doc.text(`TVA (10%): ${tva.toFixed(2)}€`, 20, y); y+=6;
+  doc.text(`Total TTC: ${totalTTC.toFixed(2)}€`, 20, y); y+=6;
+  doc.text(`Acompte (30%): ${acompte.toFixed(2)}€`, 20, y); y+=10;
+
+  y+=5; doc.setLineWidth(0.5); doc.line(20,y,190,y); y+=10;
+
+  doc.text(`PDF à transmettre au mail: atelierfloralbl76@gmail.com`, 20, y); y+=10;
+
+  doc.save("commande_atelier_floral.pdf");
+
+  cart = [];
+  renderCart();
+  showSection('accueil');
+}
+
+
+showSection('accueil');
+
+/* ---- Animation pétales ---- */
+const canvas = document.getElementById('petals-canvas');
+const ctx = canvas.getContext('2d');
+let petals = [];
+
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+function createPetals() {
+  for(let i=0;i<50;i++){
+    petals.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      r: Math.random()*5+2,
+      d: Math.random()*1+1,
+      color: `rgba(255,182,193,${Math.random()*0.7+0.3})`,
+      tilt: Math.random()*10-5
+    });
+  }
+}
+
+function drawPetals(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<petals.length;i++){
+    const p = petals[i];
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    p.y += p.d;
+    p.x += Math.sin(p.tilt);
+    if(p.y>canvas.height){p.y=-10;p.x=Math.random()*canvas.width;}
+  }
+  requestAnimationFrame(drawPetals);
+}
+
+createPetals();
+drawPetals();
+</script>
+
+</body>
+</html>
